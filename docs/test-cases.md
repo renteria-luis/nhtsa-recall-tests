@@ -1,6 +1,6 @@
 # Test cases
 
-NHTSA Recalls API (`https://api.nhtsa.gov`), last run on 2026-12-24.
+NHTSA Recalls API (`https://api.nhtsa.gov`) and the [lookup page](https://renteria-luis.github.io/nhtsa-recall-tests/), last run on 2026-12-24.
 
 ## User stories
 
@@ -8,7 +8,7 @@ NHTSA Recalls API (`https://api.nhtsa.gov`), last run on 2026-12-24.
 - US-2. As a car owner, I want a clear response when there are no recalls or my search is wrong so that I don't misread the result.
 - US-3. As a service advisor, I want to look up a recall by campaign number so that I can explain what it covers.
 
-## Cases
+## API cases
 
 Automated cases have a test with the same ID in `RecallApiTests/`. The rest are run by hand with curl.
 
@@ -30,3 +30,13 @@ Automated cases have a test with the same ID in `RecallApiTests/`. The rest are 
 | TC-14 | US-1 | modelYears | Functional | `issueType=r` without `max` | Full list, or a sign that it is cut | Fail, returns 20 of 81 entries and `count` is 20 | Regression | No |
 
 TC-06 and TC-07 assert the current response, so the suite stays green until the API changes.
+
+## Lookup page cases
+
+All three are automated in `UiTests/`.
+
+| ID | Story | Technique | Input | Expected result | Actual result | Tag |
+|---|---|---|---|---|---|---|
+| TC-15 | US-1 | Functional | 2016 Honda Civic | Shows the list of recalls and the total | Pass | Smoke |
+| TC-16 | US-2 | Functional | 2016 Honda CR-Z (valid vehicle, no recalls) | Says no recalls were found and asks to check the spelling | Pass | Regression |
+| TC-17 | US-2 | Boundary value | Year 1948, one below the minimum | The search is not sent | Pass | Regression |
