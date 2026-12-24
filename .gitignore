@@ -1,0 +1,10 @@
+bin/
+obj/
+TestResults/
+
+# Local notes
+.claude/
+CLAUDE.md
+LEARNING.md
+job_posting.md
+*.pdf
