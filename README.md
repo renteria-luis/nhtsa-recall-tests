@@ -4,6 +4,10 @@
 
 API tests in C# and NUnit for the public vehicle recall API of NHTSA, the US road safety agency.
 
+The repo also has a [recall lookup page](https://renteria-luis.github.io/nhtsa-recall-tests/) that uses the same API.
+
+[![Recall lookup page showing 6 recalls for a 2019 Chevrolet Bolt EV](docs/recall-lookup.png)](https://renteria-luis.github.io/nhtsa-recall-tests/)
+
 ## What is tested and why
 
 Car owners use this data to check if a vehicle needs a safety repair. The tests cover valid searches, searches with no results and invalid input.
@@ -30,6 +34,14 @@ dotnet test RecallApiTests --filter TestCategory=Smoke
 
 GitHub Actions runs the full suite on every push ([tests.yml](.github/workflows/tests.yml)).
 
+To open the page locally, run this and go to `http://localhost:8000`
+
+```bash
+python3 -m http.server --directory site
+```
+
+GitHub Actions publishes the page to GitHub Pages when `site/` changes ([pages.yml](.github/workflows/pages.yml)).
+
 ## Test design
 
 [docs/test-cases.md](docs/test-cases.md) has 14 cases, each linked to a user story. 8 are automated and run as 14 tests, because some use several inputs. Model years are tested with boundary values. Makes, models and campaign numbers are tested with equivalence classes.
@@ -53,6 +65,6 @@ TC-06 and TC-07 cover a known defect. They assert the current response and will 
 ## What's next
 
 - Postman collection in GitHub Actions
-- Small search page tested with Selenium WebDriver
+- Selenium WebDriver tests for the lookup page
 
 Data from [NHTSA](https://www.nhtsa.gov/nhtsa-datasets-and-apis).

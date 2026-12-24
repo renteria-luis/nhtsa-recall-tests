@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle recall lookup</title>
+  <meta name="description" content="Search US vehicle safety recalls by year, make and model with live NHTSA data.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f262b'/><rect x='3' y='5' width='10' height='6' rx='1' fill='%23ffb020'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Check a vehicle for safety recalls</h1>
+    <p class="intro">Live US data from NHTSA. This page is part of an <a href="https://github.com/renteria-luis/nhtsa-recall-tests">API testing project in C# and NUnit</a>.</p>
+
+    <form id="search-form">
+      <label>Year <input id="year" name="year" type="number" min="1949" value="2019" required></label>
+      <label>Make <input id="make" name="make" value="Chevrolet" autocomplete="off" required></label>
+      <label>Model <input id="model" name="model" value="Bolt EV" autocomplete="off" required></label>
+      <button id="search">Search</button>
+    </form>
+
+    <p class="examples">
+      Try
+      <button type="button" data-year="2016" data-make="Honda" data-model="Civic">2016 Honda Civic</button>
+      <button type="button" data-year="2020" data-make="Ford" data-model="Explorer">2020 Ford Explorer</button>
+      <button type="button" data-year="2016" data-make="Honda" data-model="CR-Z">2016 Honda CR-Z</button>
+    </p>
+
+    <section id="panel" aria-label="Affected systems">
+      <p id="result" role="status"></p>
+      <!-- A lamp lights up when the recall component contains its keyword. The last one takes the rest. -->
+      <ul id="lamps">
+        <li data-keyword="AIR BAG">Air bags <b></b></li>
+        <li data-keyword="SEAT BELT">Seat belts <b></b></li>
+        <li data-keyword="BRAKE">Brakes <b></b></li>
+        <li data-keyword="STEERING">Steering <b></b></li>
+        <li data-keyword="ENGINE">Engine <b></b></li>
+        <li data-keyword="POWER TRAIN">Power train <b></b></li>
+        <li data-keyword="FUEL">Fuel <b></b></li>
+        <li data-keyword="ELECTRICAL">Electrical <b></b></li>
+        <li data-keyword="LIGHTING">Lights <b></b></li>
+        <li data-keyword="BACK OVER">Camera <b></b></li>
+        <li data-keyword="LATCHES">Doors <b></b></li>
+        <li data-keyword="">Other <b></b></li>
+      </ul>
+    </section>
+
+    <p id="empty" hidden>Check the spelling of the make and model. The API gives the same response for a wrong name and for a vehicle with no recalls (<a href="https://github.com/renteria-luis/nhtsa-recall-tests/issues/1">defect #1</a>).</p>
+
+    <ol id="recalls"></ol>
+  </main>
+
+  <footer>
+    <p>Recall data from <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">NHTSA</a>. Made by <a href="https://luisrenteria.me">Luis Renteria</a>. See the <a href="https://github.com/renteria-luis/nhtsa-recall-tests/actions">latest test runs</a>.</p>
+  </footer>
+
+  <template id="recall-template">
+    <li class="recall">
+      <p class="when"><time></time> <span class="campaign"></span></p>
+      <div>
+        <h2></h2>
+        <p class="advice" hidden></p>
+        <p class="summary"></p>
+        <details>
+          <summary>Risk and repair</summary>
+          <p class="consequence"></p>
+          <p class="remedy"></p>
+        </details>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
